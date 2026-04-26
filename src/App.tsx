@@ -7,21 +7,6 @@ const commands = {
 
 type Agent = keyof typeof commands
 
-const steps = [
-  {
-    title: 'Ask for a section',
-    body: 'Varium starts from the agent task you already wrote, then frames the shared product intention before design work begins.',
-  },
-  {
-    title: 'Generate directions',
-    body: 'The skill pushes the agent to produce distinct UI strategies instead of near-duplicate skins.',
-  },
-  {
-    title: 'Review in browser',
-    body: 'A temporary picker lets you compare variants in the real page, choose one, and remove the review state.',
-  },
-] as const
-
 const signals = ['Codex', 'Claude Code', 'OpenCode'] as const
 
 export default function App() {
@@ -201,20 +186,77 @@ export default function App() {
           </div>
         </section>
 
-        <section className="flow" aria-labelledby="flow-title">
+        <section className="demo" aria-labelledby="demo-title">
           <div>
-            <p className="section-label">How it works</p>
-            <h2 id="flow-title">A temporary review layer for real implementation work.</h2>
+            <p className="section-label">See it in action</p>
+            <h2 id="demo-title">A temporary review layer for real implementation work.</h2>
           </div>
 
-          <div className="steps">
-            {steps.map((step, index) => (
-              <article key={step.title}>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </article>
-            ))}
+          <div className="demo-split">
+            {/* OpenCode Terminal */}
+            <div className="demo-terminal">
+              <div className="demo-terminal-bar">
+                <span>OpenCode</span>
+              </div>
+              <div className="demo-terminal-body">
+                <div className="demo-msg user">
+                  <span className="demo-role">user</span>
+                  <p>create a hero section for my landing page</p>
+                </div>
+                <div className="demo-msg assistant">
+                  <span className="demo-role">assistant</span>
+                  <p>
+                    I'll use the <code>varium</code> skill to generate multiple
+                    hero variants for you to review and choose from.
+                  </p>
+                </div>
+                <div className="demo-msg assistant">
+                  <span className="demo-role">assistant</span>
+                  <p>Generating 4 distinct hero variants...</p>
+                </div>
+                <div className="demo-msg tool">
+                  <span className="demo-role">tool</span>
+                  <p>Varium created 4 variants: Focal Command, Editorial Split, Quiet Centered, Bold Minimal</p>
+                </div>
+                <div className="demo-msg assistant">
+                  <span className="demo-role">assistant</span>
+                  <p>Done. Which hero variant would you like to keep?</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Mock Website with Picker */}
+            <div className="demo-website">
+              <div className="demo-website-bar">
+                <span>localhost:5173</span>
+              </div>
+              <div className="demo-website-body">
+                <div className="demo-hero-preview">
+                  <div className="demo-hero-label">Hero</div>
+                  <div className="demo-hero-content">
+                    <p className="demo-hero-context">Skill-first UI direction</p>
+                    <h1>Varium</h1>
+                    <p className="demo-hero-lede">
+                      Generate multiple UI variants, review them in-browser, and keep the winner
+                    </p>
+                  </div>
+                </div>
+
+                {/* Simulated Varium Picker */}
+                <div className="demo-picker">
+                  <div className="demo-picker-pill">
+                    <button className="demo-picker-arrow">&#8249;</button>
+                    <div className="demo-picker-divider" />
+                    <button className="demo-picker-label">
+                      <span className="demo-picker-title">Focal Command</span>
+                      <span className="demo-picker-counter">1 / 4</span>
+                    </button>
+                    <div className="demo-picker-divider" />
+                    <button className="demo-picker-arrow">&#8250;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 

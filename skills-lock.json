@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "varium": {
+      "source": "goerll/varium",
+      "sourceType": "github",
+      "computedHash": "9deb79e82e5502f7cc9e972189d418d1e4ecf89da49d957e1688c6b6d1afaed4"
+    }
+  }
+}

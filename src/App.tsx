@@ -100,30 +100,64 @@ export default function App() {
                 display: 'flex',
                 alignItems: 'center',
                 borderBottom: '1px solid var(--line)',
+                background: 'rgba(0,0,0,0.08)',
               }}
             >
-              {(['universal', 'claude-code'] as Agent[]).map((key) => (
-                <button
-                  key={key}
-                  onClick={() => setAgent(key)}
-                  style={{
-                    flex: 1,
-                    padding: '14px 18px',
-                    border: 'none',
-                    borderRight: '1px solid var(--line)',
-                    background: agent === key ? 'var(--panel-strong)' : 'transparent',
-                    color: agent === key ? 'var(--ink)' : 'var(--muted)',
-                    fontFamily: 'var(--mono)',
-                    fontSize: '11px',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.06em',
-                    cursor: 'pointer',
-                    transition: 'background 150ms ease, color 150ms ease',
-                  }}
-                >
-                  {key === 'claude-code' ? 'Claude Code' : 'Universal'}
-                </button>
-              ))}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  flex: 1,
+                  overflow: 'hidden',
+                }}
+              >
+                {(['universal', 'claude-code'] as Agent[]).map((key) => (
+                  <button
+                    key={key}
+                    onClick={() => setAgent(key)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      padding: '14px 18px',
+                      border: 'none',
+                      borderRight: '1px solid var(--line)',
+                      borderTop: agent === key ? '2px solid var(--green)' : '2px solid transparent',
+                      background: agent === key ? 'var(--panel-strong)' : 'transparent',
+                      color: agent === key ? 'var(--ink)' : 'var(--muted)',
+                      fontFamily: 'var(--mono)',
+                      fontSize: '11px',
+                      cursor: 'pointer',
+                      transition: 'background 150ms ease, color 150ms ease',
+                      marginTop: agent === key ? '0' : '2px',
+                    }}
+                  >
+                    {agent === key && (
+                      <span
+                        style={{
+                          width: '6px',
+                          height: '6px',
+                          borderRadius: '50%',
+                          background: 'var(--green)',
+                          opacity: 0.8,
+                        }}
+                      />
+                    )}
+                    {key === 'claude-code' ? 'Claude Code' : 'Universal'}
+                  </button>
+                ))}
+              </div>
+              <span
+                style={{
+                  padding: '14px 18px',
+                  color: 'var(--green)',
+                  fontFamily: 'var(--mono)',
+                  fontSize: '11px',
+                  borderLeft: '1px solid var(--line)',
+                }}
+              >
+                $ bash
+              </span>
             </div>
             <code
               style={{

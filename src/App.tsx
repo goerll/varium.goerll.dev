@@ -185,10 +185,12 @@ export default function App() {
         </section>
 
         <section className="demo" aria-labelledby="demo-title">
-          <p className="section-label">See it in action</p>
-          <h2 id="demo-title">Agents generate, you review, you keep.</h2>
+          <div className="demo-header">
+            <p className="section-label">See it in action</p>
+            <h2 id="demo-title">Agents generate, you review, you keep.</h2>
+          </div>
 
-          <div className="demo-split">
+          <div className="demo-flow">
             {/* OpenCode Terminal */}
             <div className="demo-terminal">
               <div className="demo-terminal-bar">
@@ -220,6 +222,8 @@ export default function App() {
                 </div>
               </div>
             </div>
+
+            <div className="demo-arrow">&#8594;</div>
 
             {/* Mock Website with Picker */}
             <div className="demo-website">

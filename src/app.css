@@ -193,39 +193,50 @@ h1 img {
 }
 
 .demo {
-  display: grid;
-  grid-template-columns: minmax(320px, 0.58fr) minmax(0, 1fr);
-  gap: clamp(40px, 7vw, 128px);
   padding: 76px 0;
   border-top: 1px solid var(--line);
-  align-items: start;
 }
 
-.demo > * {
-  min-width: 0;
+.demo-header {
+  margin-bottom: clamp(36px, 5vw, 56px);
 }
 
-.demo-split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  align-items: start;
+.demo-header .section-label {
+  margin: 0 0 14px;
 }
 
-h2 {
-  max-width: 13ch;
+.demo-header h2 {
   color: var(--ink);
-  font-size: clamp(34px, 4.3vw, 72px);
+  font-size: clamp(32px, 4vw, 64px);
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.05;
+  max-width: 16ch;
+  margin: 0;
+}
+
+.demo-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.demo-arrow {
+  display: grid;
+  place-items: center;
+  padding-top: 80px;
+  color: var(--muted);
+  font-size: 20px;
+  opacity: 0.5;
 }
 
 /* Terminal mock */
 .demo-terminal {
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--panel);
   overflow: hidden;
+  min-height: 360px;
 }
 
 .demo-terminal-bar {

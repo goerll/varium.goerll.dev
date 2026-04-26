@@ -119,7 +119,7 @@ export default function App() {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '8px',
-                      padding: '14px 18px',
+                      padding: '10px 18px',
                       border: 'none',
                       borderRight: '1px solid var(--line)',
                       borderTop: agent === key ? '2px solid var(--green)' : '2px solid transparent',
@@ -146,10 +146,21 @@ export default function App() {
                     {key === 'claude-code' ? 'Claude Code' : 'Universal'}
                   </button>
                 ))}
+                <span
+                  style={{
+                    padding: '10px 18px',
+                    color: 'var(--muted)',
+                    fontFamily: 'var(--mono)',
+                    fontSize: '11px',
+                    cursor: 'default',
+                  }}
+                >
+                  +
+                </span>
               </div>
               <span
                 style={{
-                  padding: '14px 18px',
+                  padding: '10px 18px',
                   color: 'var(--green)',
                   fontFamily: 'var(--mono)',
                   fontSize: '11px',

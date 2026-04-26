@@ -1,4 +1,11 @@
-const installCommand = 'npx skills add goerll/varium --skill varium --yes'
+import { useState } from 'react'
+
+const commands = {
+  universal: 'npx skills add goerll/varium --agent universal',
+  'claude-code': 'npx skills add goerll/varium --agent claude-code',
+} as const
+
+type Agent = keyof typeof commands
 
 const steps = [
   {
@@ -15,9 +22,11 @@ const steps = [
   },
 ] as const
 
-const signals = ['Svelte', 'React', 'Vue', 'Agent Skills', 'Codex', 'Claude Code'] as const
+const signals = ['Codex', 'Claude Code', 'OpenCode'] as const
 
 export default function App() {
+  const [agent, setAgent] = useState<Agent>('universal')
+
   return (
     <>
       <title>Varium - Skill-first UI variant generation</title>
@@ -90,24 +99,31 @@ export default function App() {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '16px',
-                padding: '14px 18px',
                 borderBottom: '1px solid var(--line)',
               }}
             >
-              <span
-                style={{
-                  color: 'var(--muted)',
-                  fontFamily: 'var(--mono)',
-                  fontSize: '11px',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.06em',
-                }}
-              >
-                Terminal
-              </span>
-              <span style={{ color: 'var(--green)', fontFamily: 'var(--mono)', fontSize: '11px' }}>$ bash</span>
+              {(['universal', 'claude-code'] as Agent[]).map((key) => (
+                <button
+                  key={key}
+                  onClick={() => setAgent(key)}
+                  style={{
+                    flex: 1,
+                    padding: '14px 18px',
+                    border: 'none',
+                    borderRight: '1px solid var(--line)',
+                    background: agent === key ? 'var(--panel-strong)' : 'transparent',
+                    color: agent === key ? 'var(--ink)' : 'var(--muted)',
+                    fontFamily: 'var(--mono)',
+                    fontSize: '11px',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.06em',
+                    cursor: 'pointer',
+                    transition: 'background 150ms ease, color 150ms ease',
+                  }}
+                >
+                  {key === 'claude-code' ? 'Claude Code' : 'Universal'}
+                </button>
+              ))}
             </div>
             <code
               style={{
@@ -120,7 +136,7 @@ export default function App() {
                 overflowX: 'auto',
               }}
             >
-              {installCommand}
+              {commands[agent]}
             </code>
           </div>
 

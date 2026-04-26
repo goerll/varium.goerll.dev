@@ -185,10 +185,8 @@ export default function App() {
         </section>
 
         <section className="demo" aria-labelledby="demo-title">
-          <div>
-            <p className="section-label">See it in action</p>
-            <h2 id="demo-title">Agents generate, you review, you keep.</h2>
-          </div>
+          <p className="section-label">See it in action</p>
+          <h2 id="demo-title">Agents generate, you review, you keep.</h2>
 
           <div className="demo-split">
             {/* OpenCode Terminal */}

@@ -7,8 +7,6 @@ const commands = {
 
 type Agent = keyof typeof commands
 
-const signals = ['Codex', 'Claude Code', 'OpenCode'] as const
-
 export default function App() {
   const [agent, setAgent] = useState<Agent>('universal')
 
@@ -189,7 +187,7 @@ export default function App() {
         <section className="demo" aria-labelledby="demo-title">
           <div>
             <p className="section-label">See it in action</p>
-            <h2 id="demo-title">A temporary review layer for real implementation work.</h2>
+            <h2 id="demo-title">Agents generate, you review, you keep.</h2>
           </div>
 
           <div className="demo-split">
@@ -228,17 +226,24 @@ export default function App() {
             {/* Mock Website with Picker */}
             <div className="demo-website">
               <div className="demo-website-bar">
-                <span>localhost:5173</span>
+                <span>acme-design.io</span>
               </div>
               <div className="demo-website-body">
                 <div className="demo-hero-preview">
-                  <div className="demo-hero-label">Hero</div>
-                  <div className="demo-hero-content">
-                    <p className="demo-hero-context">Skill-first UI direction</p>
-                    <h1>Varium</h1>
-                    <p className="demo-hero-lede">
-                      Generate multiple UI variants, review them in-browser, and keep the winner
-                    </p>
+                  <div className="demo-hero-label">Feature Grid</div>
+                  <div className="demo-hero-content" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px', marginTop: '8px' }}>
+                    <div style={{ padding: '12px', border: '1px solid var(--line)', borderRadius: '8px' }}>
+                      <p style={{ margin: '0 0 6px', color: 'var(--ink)', fontSize: '13px', fontWeight: 600 }}>Fast</p>
+                      <p style={{ margin: 0, color: 'var(--muted)', fontSize: '11px' }}>Built for speed</p>
+                    </div>
+                    <div style={{ padding: '12px', border: '1px solid var(--line)', borderRadius: '8px' }}>
+                      <p style={{ margin: '0 0 6px', color: 'var(--ink)', fontSize: '13px', fontWeight: 600 }}>Simple</p>
+                      <p style={{ margin: 0, color: 'var(--muted)', fontSize: '11px' }}>Easy to use</p>
+                    </div>
+                    <div style={{ padding: '12px', border: '1px solid var(--line)', borderRadius: '8px' }}>
+                      <p style={{ margin: '0 0 6px', color: 'var(--ink)', fontSize: '13px', fontWeight: 600 }}>Reliable</p>
+                      <p style={{ margin: 0, color: 'var(--muted)', fontSize: '11px' }}>Always works</p>
+                    </div>
                   </div>
                 </div>
 
@@ -257,15 +262,6 @@ export default function App() {
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="compatibility" aria-label="Compatibility">
-          <p>Framework-aware assets for</p>
-          <div className="signal-list">
-            {signals.map((signal) => (
-              <span key={signal}>{signal}</span>
-            ))}
           </div>
         </section>
       </main>

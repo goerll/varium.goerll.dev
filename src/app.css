@@ -332,27 +332,11 @@ h2 {
 }
 
 .demo-hero-content {
+  text-align: left;
+}
+
+.demo-hero-centered {
   text-align: center;
-}
-
-.demo-hero-context {
-  margin: 0 0 10px;
-  color: var(--green);
-  font-family: var(--mono);
-  font-size: 11px;
-}
-
-.demo-hero-content h1 {
-  margin: 0 0 10px;
-  color: var(--ink);
-  font-size: 28px;
-  font-weight: 700;
-}
-
-.demo-hero-lede {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
 }
 
 /* Simulated picker */

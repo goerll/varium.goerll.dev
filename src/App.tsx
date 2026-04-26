@@ -132,17 +132,6 @@ export default function App() {
                       marginTop: agent === key ? '0' : '2px',
                     }}
                   >
-                    {agent === key && (
-                      <span
-                        style={{
-                          width: '6px',
-                          height: '6px',
-                          borderRadius: '50%',
-                          background: 'var(--green)',
-                          opacity: 0.8,
-                        }}
-                      />
-                    )}
                     {key === 'claude-code' ? 'Claude Code' : 'Universal'}
                   </button>
                 ))}
